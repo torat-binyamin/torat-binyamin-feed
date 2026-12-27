@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Merge channel feed
-        run: python3 scripts/update.py
+        run: python3 update.py
       - name: Commit
         run: |
           git config user.name "torat-binyamin-intake"
