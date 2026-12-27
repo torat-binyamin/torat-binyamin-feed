@@ -1,0 +1,25 @@
+name: youtube-intake
+on:
+  schedule:
+    - cron: "0 6 * * *"
+      timezone: "Asia/Jerusalem"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: intake
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge channel feed
+        run: python3 scripts/update.py
+      - name: Commit
+        run: |
+          git config user.name "torat-binyamin-intake"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/videos.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "intake $(date -u +%FT%TZ)"
+          git push
