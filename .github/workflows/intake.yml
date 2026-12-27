@@ -1,7 +1,18 @@
 name: youtube-intake
 on:
   schedule:
+    # Uploads land at 00:00, 06:31, ~14:00-16:00 and ~22:00 Israel time (from the channel feed).
+    - cron: "15 0 * * *"
+      timezone: "Asia/Jerusalem"
     - cron: "0 6 * * *"
+      timezone: "Asia/Jerusalem"
+    - cron: "0 7 * * *"
+      timezone: "Asia/Jerusalem"
+    - cron: "0 15 * * *"
+      timezone: "Asia/Jerusalem"
+    - cron: "30 16 * * *"
+      timezone: "Asia/Jerusalem"
+    - cron: "15 22 * * *"
       timezone: "Asia/Jerusalem"
   workflow_dispatch:
 permissions:
