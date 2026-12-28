@@ -1,9 +1,26 @@
-import html, json, pathlib, re, urllib.request
+import html, json, pathlib, re, sys, time, urllib.request
 from datetime import datetime, timezone
 
 CHANNEL = "UCbT4-nZcIQlSfGTQs9easlQ"
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL
 OUT = pathlib.Path("data/videos.json")
+ATTEMPTS = 3
+UA = "Mozilla/5.0 (compatible; torat-binyamin-intake/1.0)"
+
+
+def fetch(url, attempts=ATTEMPTS):
+    last = None
+    for i in range(1, attempts + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("utf-8")
+        except Exception as e:
+            last = e
+            print("feed fetch attempt %d/%d failed: %r" % (i, attempts, e), file=sys.stderr)
+            if i < attempts:
+                time.sleep(10 * i)
+    raise SystemExit("feed fetch failed after %d attempts: %r" % (attempts, last))
 
 
 def parse(xml):
@@ -25,8 +42,10 @@ def parse(xml):
 
 
 def main():
-    xml = urllib.request.urlopen(FEED, timeout=60).read().decode("utf-8")
+    xml = fetch(FEED)
     fresh = parse(xml)
+    if not fresh:
+        raise SystemExit("feed parsed to zero videos; keeping the existing file")
     data = {"channel_id": CHANNEL, "videos": []}
     if OUT.exists():
         data = json.loads(OUT.read_text(encoding="utf-8"))
