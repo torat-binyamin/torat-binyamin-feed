@@ -2,6 +2,18 @@
  "channel_id": "UCbT4-nZcIQlSfGTQs9easlQ",
  "videos": [
   {
+   "id": "hAFgv20naaY",
+   "title": "מה מוגדר באמת כ\"מתנה\"? | הרב אלדד שחר",
+   "published": "2026-12-31T06:00:02+00:00",
+   "url": "https://www.youtube.com/watch?v=hAFgv20naaY"
+  },
+  {
+   "id": "w-StsZygKzs",
+   "title": "הלכה יומית – הרב בנימין חותה שליט\"א - אמירת לכבוד שבת קודש אם דוקא בפה",
+   "published": "2026-12-31T04:31:26+00:00",
+   "url": "https://www.youtube.com/watch?v=w-StsZygKzs"
+  },
+  {
    "id": "qylsOhPde2Y",
    "title": "מוסיפים כיסא וצלחת באירוע? זהירות מחשש גזל",
    "published": "2026-12-30T18:00:26+00:00",
@@ -146,6 +158,6 @@
    "url": "https://www.youtube.com/watch?v=8RQMuk06LnI"
   }
  ],
- "count": 24,
- "updated": "2026-12-30T23:53:53Z"
+ "count": 26,
+ "updated": "2026-12-31T13:55:45Z"
 }
