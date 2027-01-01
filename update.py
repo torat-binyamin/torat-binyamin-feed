@@ -8,8 +8,8 @@ FEEDS = [
 ]
 OUT = pathlib.Path("data/videos.json")
 # YouTube answers the feed with HTTP 503 for a stretch around the morning upload
-# (seen 04:50-06:15 UTC), so the retry window has to ride that out, not just 30s.
-DELAYS = [30, 60, 120, 180, 300, 300, 300, 300, 300, 300, 300, 300, 300]
+# (seen 04:50-06:15 UTC, i.e. 45+ minutes), so the retry window is ~75 minutes.
+DELAYS = [30, 60, 120, 180, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300]
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36")
 
