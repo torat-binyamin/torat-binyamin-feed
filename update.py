@@ -1,5 +1,6 @@
-import html, json, pathlib, re, sys, time, urllib.request
-from datetime import datetime, timedelta, timezone
+import html, json, os, pathlib, re, sys, time, urllib.request
+from datetime import date, datetime, time as dtime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 CHANNEL = "UCbT4-nZcIQlSfGTQs9easlQ"
 FEEDS = [
@@ -14,6 +15,129 @@ OUT = pathlib.Path("data/videos.json")
 DELAYS = [20, 40, 60, 120, 180, 300, 300, 300, 300, 300, 300]
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36")
+
+
+# --- Shabbat and Yom Tov: the intake stays quiet -------------------------
+# Hebrew calendar conversion (Dershowitz-Reingold). Checked against hebcal for
+# every day of 2026-2033: the Yom Tov set below matched exactly, 64 days.
+HEBREW_EPOCH = -1373427
+JERUSALEM = ZoneInfo("Asia/Jerusalem")
+
+
+def _leap(y):
+    return ((y * 7) + 1) % 19 < 7
+
+
+def _months_in_year(y):
+    return 13 if _leap(y) else 12
+
+
+def _delay_1(y):
+    months = (235 * y - 234) // 19
+    parts = 12084 + 13753 * months
+    day = months * 29 + parts // 25920
+    if (3 * (day + 1)) % 7 < 3:
+        day += 1
+    return day
+
+
+def _delay_2(y):
+    last, present, nxt = _delay_1(y - 1), _delay_1(y), _delay_1(y + 1)
+    if nxt - present == 356:
+        return 2
+    if present - last == 382:
+        return 1
+    return 0
+
+
+def _new_year(y):
+    return HEBREW_EPOCH + _delay_1(y) + _delay_2(y)
+
+
+def _year_length(y):
+    return _new_year(y + 1) - _new_year(y)
+
+
+def _month_length(y, m):
+    if m in (2, 4, 6, 10, 13):
+        return 29
+    if m == 12 and not _leap(y):
+        return 29
+    if m == 8 and _year_length(y) % 10 != 5:
+        return 29
+    if m == 9 and _year_length(y) % 10 == 3:
+        return 29
+    return 30
+
+
+def _hebrew_to_rd(y, m, d):
+    r = _new_year(y)
+    if m < 7:
+        for mm in range(7, _months_in_year(y) + 1):
+            r += _month_length(y, mm)
+        for mm in range(1, m):
+            r += _month_length(y, mm)
+    else:
+        for mm in range(7, m):
+            r += _month_length(y, mm)
+    return r + d - 1
+
+
+def gregorian_to_rd(d):
+    y, m, day = d.year, d.month, d.day
+    if m <= 2:
+        y -= 1
+    era = (y if y >= 0 else y - 399) // 400
+    yoe = y - era * 400
+    doy = (153 * (m + (-3 if m > 2 else 9)) + 2) // 5 + day - 1
+    return era * 146097 + yoe * 365 + yoe // 4 - yoe // 100 + doy - 719468 + 719163
+
+
+def hebrew_date(d):
+    rd = gregorian_to_rd(d)
+    y = (rd - HEBREW_EPOCH) // 366
+    while _new_year(y + 1) <= rd:
+        y += 1
+    while _new_year(y) > rd:
+        y -= 1
+    m = 7 if rd < _hebrew_to_rd(y, 1, 1) else 1
+    for _ in range(14):
+        if rd <= _hebrew_to_rd(y, m, _month_length(y, m)):
+            return y, m, rd - _hebrew_to_rd(y, m, 1) + 1
+        m = 1 if m == _months_in_year(y) else m + 1
+    raise ValueError("hebrew month walk failed for %s" % d)
+
+
+# Yom Tov in Israel: 1-2 Tishrei, 10 Tishrei, 15 Tishrei, 22 Tishrei,
+# 15 and 21 Nisan, 6 Sivan. Chol hamoed is a working day.
+YOM_TOV = {(7, 1), (7, 2), (7, 10), (7, 15), (7, 22), (1, 15), (1, 21), (3, 6)}
+
+
+def is_yom_tov(d):
+    y, m, dd = hebrew_date(d)
+    return (m, dd) in YOM_TOV
+
+
+def quiet_reason(now):
+    """Why the intake should not run now, or None."""
+    d, t = now.date(), now.timetz().replace(tzinfo=None)
+    if d.weekday() == 4 and t >= dtime(15, 0):
+        return "Shabbat starts tonight"
+    if d.weekday() == 5 and t < dtime(21, 0):
+        return "Shabbat"
+    if is_yom_tov(d) and t < dtime(21, 0):
+        return "Yom Tov"
+    if is_yom_tov(d + timedelta(days=1)) and t >= dtime(15, 0):
+        return "Yom Tov starts tonight"
+    return None
+
+
+def now_jerusalem():
+    sim = os.environ.get("TB_NOW", "").strip()
+    if sim:
+        when = datetime.fromisoformat(sim)
+        return when if when.tzinfo else when.replace(tzinfo=JERUSALEM)
+    return datetime.now(JERUSALEM)
 
 
 def get(url, accept):
@@ -127,6 +251,12 @@ def collect():
 
 
 def main():
+    now = now_jerusalem()
+    why = quiet_reason(now)
+    if why:
+        print("quiet: %s (%s) - nothing pulled, next run catches up"
+              % (why, now.strftime("%Y-%m-%d %H:%M %Z")))
+        return
     fresh = collect()
     old_text = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
     data = {"channel_id": CHANNEL, "videos": []}
