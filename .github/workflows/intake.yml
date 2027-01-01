@@ -15,6 +15,11 @@ on:
     - cron: "15 22 * * *"
       timezone: "Asia/Jerusalem"
   workflow_dispatch:
+    inputs:
+      simulate_now:
+        description: "Test only: pretend the clock says this (ISO time; Asia/Jerusalem if no offset)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -25,6 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Merge channel feed
+        env:
+          TB_NOW: ${{ inputs.simulate_now }}
         run: python3 update.py
       - name: Commit
         run: |
