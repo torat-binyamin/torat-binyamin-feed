@@ -2,6 +2,18 @@
  "channel_id": "UCbT4-nZcIQlSfGTQs9easlQ",
  "videos": [
   {
+   "id": "fyW2uTw1D1k",
+   "title": "הרה\"ג בנימין חותה - מבט לשבת שמות תשפ\"ז 01.01.27 למניינם",
+   "published": "2027-01-01T05:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=fyW2uTw1D1k"
+  },
+  {
+   "id": "OH4Li8gEu7M",
+   "title": "הלכה יומית – הרב בנימין חותה שליט\"א - היה בתוך עשרה ראשונים ויצא לפני שהיו עשרה וחזר",
+   "published": "2027-01-01T04:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=OH4Li8gEu7M"
+  },
+  {
    "id": "guJ_ax7B_gU",
    "title": "08 האם מתנה תלויה במחיר המנה",
    "published": "2026-12-31T18:00:30+00:00",
@@ -168,8 +180,104 @@
    "title": "20 בדצמבר 2026",
    "published": "2026-12-20T14:14:58+00:00",
    "url": "https://www.youtube.com/watch?v=8RQMuk06LnI"
+  },
+  {
+   "id": "mSkFtBk-lcA",
+   "title": "הלכה יומית – הרב בנימין חותה שליט\"א - ספרדי שקבע מזוזה באלכסון",
+   "published": "2026-12-20T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=mSkFtBk-lcA"
+  },
+  {
+   "id": "qGQ7CFLL5mI",
+   "title": "על המילים של השיר נפשו קשורה בנפשו של אברהם פריד - הרה\"ג בנימין חותה שליט\"א",
+   "published": "2026-12-19T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=qGQ7CFLL5mI"
+  },
+  {
+   "id": "2ZxnzLnHCJM",
+   "title": "הרה\"ג בנימין חותה - מבט לשבת ויגש תשפ\"ז 18.12.26 למניינם",
+   "published": "2026-12-19T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=2ZxnzLnHCJM"
+  },
+  {
+   "id": "lGiKgdhonKU",
+   "title": "הלכה יומית – הרב בנימין חותה שליט\"א - לוה בקבוק מיץ מחברה מסויימת ומחזיר בקבוק במהדורה חדשה",
+   "published": "2026-12-18T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=lGiKgdhonKU"
+  },
+  {
+   "id": "hreT4hdrgi8",
+   "title": "הלכה יומית – הרב בנימין חותה שליט\"א - טעימת מאכל לגרור התיאבון לפני אכילת המנה",
+   "published": "2026-12-18T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=hreT4hdrgi8"
+  },
+  {
+   "id": "Z79vwF2f75U",
+   "title": "שיעור שבועי - הלכות מוקצה בשבת - מוקצה מחמת חסרון כיס .",
+   "published": "2026-12-18T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=Z79vwF2f75U"
+  },
+  {
+   "id": "SAm7p8NBbOs",
+   "title": "הלכה יומית – הרב בנימין חותה שליט\"א - תיקון קרע בשמלת כלה שהשמלה עליה",
+   "published": "2026-12-18T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=SAm7p8NBbOs"
+  },
+  {
+   "id": "_5WbPxP8b_g",
+   "title": "הלכה יומית – הרב בנימין חותה שליט\"א - לשקר על אישתו שמתנה שהביא לה ערכה יותר",
+   "published": "2026-12-18T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=_5WbPxP8b_g"
+  },
+  {
+   "id": "Jz38GkBobv4",
+   "title": "הלכה יומית – הרב בנימין חותה שליט\"א - כתב ברייל אם חייב גניזה",
+   "published": "2026-12-18T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=Jz38GkBobv4"
+  },
+  {
+   "id": "HzBwUrkaxNk",
+   "title": "הלכה יומית – הרב בנימין חותה שליט\"א - נטילת ידיים על אכילת חמוצים על ידי מזלג",
+   "published": "2026-12-18T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=HzBwUrkaxNk"
+  },
+  {
+   "id": "PaPdzM-2U_k",
+   "title": "הרה\"ג בנימין חותה - מבט לשבת מקץ תשפ\"ז 11.12.26 למניינם",
+   "published": "2026-12-11T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=PaPdzM-2U_k"
+  },
+  {
+   "id": "TB2UUH--PRw",
+   "title": "שיעור שבועי - הנשאר מהשמן והפתילות בחנוכה ושבת .",
+   "published": "2026-12-11T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=TB2UUH--PRw"
+  },
+  {
+   "id": "cqzrWVY4fXY",
+   "title": "הרה\"ג בנימין חותה - מבט לשבת וישב תשפ\"ז 04.12.26 למניינם",
+   "published": "2026-12-04T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=cqzrWVY4fXY"
+  },
+  {
+   "id": "jJFJo4UMeKc",
+   "title": "שיעור שבועי - קיבל שמן לחנוכה וחימום סופגניה בשבת .",
+   "published": "2026-12-04T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=jJFJo4UMeKc"
+  },
+  {
+   "id": "rkrog2dal8M",
+   "title": "נגיעה בעולם הישיבות הוא מפלה לצה''ל",
+   "published": "2026-12-02T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=rkrog2dal8M"
+  },
+  {
+   "id": "V9PWoKj32SY",
+   "title": "הרה\"ג בנימין חותה - מבט לשבת וישלח תשפ\"ז 27.11.26 למניינם",
+   "published": "2026-12-02T06:36:38+00:00",
+   "url": "https://www.youtube.com/watch?v=V9PWoKj32SY"
   }
  ],
- "count": 28,
- "updated": "2026-12-31T22:43:05Z"
+ "count": 46,
+ "updated": "2027-01-01T06:36:38Z"
 }
